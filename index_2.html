@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khushi D Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a backend engineer's calm, exact portfolio
+   IDEA a system architecture drawing: requests enter through Khushi (the gateway) and route to her services
+   PICTURE large service diagram, gateway in safety yellow, a request token travelling to each project
+   COLOUR white / concrete #d8d8d4 planes / black ink, yellow on the gateway only; night #1a1a19
+   TYPE Hanken Grotesk 500-700 for both; JetBrains Mono only for node ports in the drawing
+   LAYOUT name and links across the top, diagram full width beneath, figures band; phone stacks title, diagram, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#55554f,#a9a9a2);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#222220);--line:light-dark(#bdbdb7,#45453f);--yel:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:700;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.03em;margin:0;font-weight:700}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px;font-weight:700;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.lede{font-size:19px;color:var(--mute);margin:14px 0 0;max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.btn.y{background:var(--yel);color:#111;border-color:var(--yel)}
+.btn.y:hover{filter:brightness(.95);background:var(--yel);color:#111}
+.fig{position:relative;min-height:360px;background:var(--plane2);border-radius:18px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px "JetBrains Mono",ui-monospace,monospace;fill:var(--ink)}
+.fig svg .t{font:600 15px "Hanken Grotesk",sans-serif}
+.fig .node{cursor:pointer}
+.fig .node:hover rect,.fig .node:focus rect{stroke:var(--ink);stroke-width:2}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;background:var(--plane)}
+.stat{padding:24px max(2vw,16px);border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-size:clamp(34px,4.4vw,52px);line-height:1;letter-spacing:-.02em;font-weight:700;white-space:nowrap}
+.stat span{color:var(--mute);font-size:15px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card.lead{grid-column:1/-1;background:var(--plane2)}
+.card.lead .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.card header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.tag{font-size:13px;font-weight:600;color:var(--mute)}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--plane);white-space:nowrap}
+.gh{font-weight:600;font-size:15px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{font-weight:600;white-space:nowrap;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk{background:var(--plane2);border-radius:14px;padding:20px}
+.sk h3{font-size:17px;margin-bottom:10px}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ach div{border-top:3px solid var(--ink);padding-top:14px}
+.ach strong{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}
+.ach p{color:var(--mute);font-size:15px;margin:0}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{margin-bottom:12px}
+footer .links{justify-content:flex-start;margin-top:20px}
+footer .btn{border-color:var(--bg)}
+footer .btn:hover{background:var(--bg);color:var(--ink)}
+.small{font-size:14px;opacity:.75;margin-top:28px}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.role{color:var(--ink);font-weight:700;border-bottom:3px solid var(--yel);white-space:nowrap}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fig .node rect.face{transition:stroke .3s,fill .3s}
+.fig .node.hit rect.face{stroke:var(--yel);stroke-width:3;fill:color-mix(in srgb,var(--yel) 22%,var(--bg))}
+.fig .gw{transform-box:fill-box;transform-origin:center}
+.fig .gw.beat{animation:beat .35s ease-out}
+@keyframes beat{40%{transform:scale(1.03)}}
+.log{font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;background:#111;color:#d8d8d4;border-radius:12px;padding:12px 16px;height:92px;overflow:hidden;margin-top:12px}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:in .3s ease-out}
+.log .ok{color:#7ee08a}.log .y{color:#ffe600}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.marquee{overflow:hidden;background:var(--ink);color:var(--bg);padding:14px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:40px;padding-right:40px;animation:slide 38s linear infinite;font-weight:600;font-size:18px}
+.marquee .track span::after{content:"\25C6";margin-left:40px;color:var(--yel)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.gh{text-decoration:none;background:linear-gradient(var(--yel),var(--yel)) 0 100%/0 3px no-repeat;transition:background-size .3s}
+.gh:hover,.gh:focus-visible{background-size:100% 3px}
+.stat strong{font-variant-numeric:tabular-nums}
+.ach div{transition:border-color .25s}
+.ach div:hover{border-color:var(--yel)}
+@media(max-width:900px){.skills,.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.card.lead .body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.projects,.two{grid-template-columns:minmax(0,1fr)}.two{gap:12px}}
+@media(max-width:600px){.skills,.ach{grid-template-columns:minmax(0,1fr)}.fig{min-height:430px}.row{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:2px 16px}.stat{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 .ch{animation:none;opacity:1;transform:none}.marquee .track,.caret{animation:none}.card,.card:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Khushi D</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1 id="nm" aria-label="Khushi D">Khushi D</h1>
+      <p class="lede">Backend engineer in the making. I build <span class="role" id="role">Spring Boot microservices</span><span class="caret" aria-hidden="true"></span> with Java, Spring Cloud and Kubernetes, and I take AI models from notebook to production.</p>
+    </div>
+    <div class="links">
+      <a class="btn y" href="#projects">See my work</a>
+      <a class="btn" href="https://github.com/khushinamdhari48-del">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/khushi-dharma-668349320">LinkedIn</a>
+      <a class="btn" href="https://leetcode.com/u/s74HzQioGB/">LeetCode</a>
+    </div>
+  </div>
+  <div class="fig" id="arch" role="img" aria-label="Architecture diagram: requests pass through Khushi as the gateway and route to five projects: KubePay, Policy microservices, Jagruk, ECG Analyzer and NanoGPT."><svg id="archsvg"></svg></div>
+  <div class="log" id="log" aria-live="off"></div>
+  <p class="cap">Drawn like one of my systems: live requests route through me to each project. Click a service to jump to it.</p>
+</div></header>
+
+<section class="stats" aria-label="Key figures">
+  <div class="stat"><strong data-n="9.53" data-d="2">9.53</strong><span>CGPA, B.E. Computer Science</span></div>
+  <div class="stat"><strong data-n="447" data-d="0">447</strong><span>LeetCode problems solved</span></div>
+  <div class="stat"><strong data-n="49" data-d="0">49</strong><span>Google Cloud skill badges</span></div>
+  <div class="stat"><strong data-n="98.33" data-d="2" data-s="%">98.33%</strong><span>Pre-University (PCMB)</span></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects, from cloud backends to applied AI</h2>
+  <div class="projects" id="plist"></div>
+</div></section>
+
+<section class="band" id="experience" style="background:var(--plane2)"><div class="wrap two">
+  <div><h2>Research experience</h2><p style="color:var(--mute)">Built a language model from first principles, then pushed it into a low-resource language.</p></div>
+  <div>
+    <div class="row"><span class="when">Jun – Aug 2024</span>
+      <div><h3>Research Intern, NanoGPT &amp; Language Modeling</h3>
+      <p class="tag" style="margin:4px 0 10px">FFE Virtual Research Program · Mentor: USC Marshall Faculty, University of Southern California · Remote</p>
+      <ul style="margin:0;padding-left:1.1em">
+        <li>Implemented and trained a complete Transformer language model from scratch in PyTorch (based on Andrej Karpathy's NanoGPT): causal multi-head self-attention, token and positional embeddings, LayerNorm, residual connections, MLP/GELU blocks.</li>
+        <li>Built the full training pipeline with cross-entropy loss and AdamW optimisation on GPU in Google Colab.</li>
+        <li>Extended the model to low-resource Indic NLP by preparing and tokenising the IndicTalk Kannada conversational dataset for regional text generation.</li>
+      </ul>
+      <p style="margin-top:10px"><a class="gh" href="https://github.com/khushinamdhari48-del/NanoGPT_by_Andrej_Karpathy">View on GitHub →</a></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="slist"></div>
+</div></section>
+
+<section class="band" id="achievements" style="background:var(--plane2)"><div class="wrap">
+  <h2>Achievements and recognition</h2>
+  <div class="ach" id="alist"></div>
+  <div class="two" style="margin-top:44px">
+    <div><h2 style="font-size:28px">Education</h2></div>
+    <div>
+      <div class="row"><span class="when">2023 – 2027</span><div><h3>B.E. in Computer Science</h3><p style="margin:4px 0 0">JSS Science and Technology University (SJCE), Mysuru · CGPA 9.53/10</p></div></div>
+      <div class="row"><span class="when">2022</span><div><h3>Pre-University, PCMB</h3><p style="margin:4px 0 0">BGS Science PU College, Hassan · 98.33%</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's build something reliable</h2>
+  <p>Open to SDE and backend internships and full-time roles. Based in Bengaluru, India.</p>
+  <p><strong>khushinamdhari48@gmail.com</strong></p>
+  <div class="links">
+    <a class="btn" href="mailto:khushinamdhari48@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/khushi-dharma-668349320">LinkedIn</a>
+    <a class="btn" href="https://github.com/khushinamdhari48-del">GitHub</a>
+    <a class="btn" href="https://leetcode.com/u/s74HzQioGB/">LeetCode</a>
+  </div>
+  <p class="small">© 2026 Khushi D</p>
+</div></footer>
+
+<script>
+{
+const G='https://github.com/khushinamdhari48-del/';
+const P=[
+ {id:'kubepay',short:'kubepay',port:'java',name:'KubePay: cloud-native payments platform',tag:'Java · Spring Boot · Kubernetes',url:G+'Kubepay',lead:1,
+  sum:'A microservices digital wallet for user registration, balance top-ups and fund transfers, built with Java 17, Spring Boot 3 and Spring Cloud.',
+  pts:['Split the system into bounded-context services using Domain-Driven Design, talking to each other through OpenFeign REST clients.','Containerised every service with Docker and designed the system for Kubernetes deployment so each service scales on its own.','Added distributed tracing with Zipkin across service calls and documented every API with Swagger/OpenAPI.'],
+  st:['Java 17','Spring Boot 3','Spring Cloud','OpenFeign','Kubernetes','Docker','Zipkin','Swagger/OpenAPI','Maven']},
+ {id:'policy',short:'policy-svc',port:'spring',name:'Insurance policy microservices',tag:'Extended from open source',url:G+'spring-boot-microservices-aws',
+  sum:'A Spring Boot microservices system for insurance policy and user management, extended from an open-source base.',
+  pts:['Auth, User, Policy and Notification services behind Spring Cloud Gateway, with Eureka discovery and a central Config Server.','JWT validation at the gateway with Spring Security and USER/ADMIN role-based access.','Fault-tolerant service calls with OpenFeign and Resilience4j circuit breakers; full stack on MySQL via Docker Compose, plus Kubernetes manifests.'],
+  st:['Java 17','Spring Boot 3','Spring Security','JWT','Resilience4j','MySQL','Docker']},
+ {id:'jagruk',short:'jagruk',port:'fastapi',name:'Jagruk: AI disaster alert system',tag:'NLP · Microservices',
+  sum:'Reads unstructured news in real time and flags critical incidents using NLP.',
+  pts:['Scalable FastAPI microservices in Docker, cutting failure recovery time by 40%.','Optimised inference pipeline: under 300 ms latency and 90% accuracy on disaster-type prediction through ML model fusion.'],
+  st:['Python','FastAPI','Docker','PostgreSQL','Redis','PyTorch','ONNX','XGBoost','Prometheus']},
+ {id:'ecg',short:'ecg-ai',port:'pytorch',name:'AI-powered ECG report analyzer',tag:'Computer vision · Healthcare',url:G+'ECG_report_Analyzer',
+  sum:'Digitises, parses and analyses ECG report images and PDFs for automated cardiac risk evaluation.',
+  pts:['OpenCV preprocessing and EasyOCR to extract heart rate and PR/QRS/QT intervals from noisy ECG plots.','ML classification pipeline that detects anomalies such as arrhythmia patterns and writes instant summaries.'],
+  st:['Python','PyTorch','OpenCV','EasyOCR','Scikit-Learn','Streamlit']},
+ {id:'course',short:'courses',port:'node',name:'Course selling app backend',tag:'Node.js · REST',url:G+'course_selling_app',
+  sum:'Secure backend for an online course marketplace with separate admin and user access.',
+  pts:['JWT authentication with bcrypt password hashing and role-based admin/user access.','RESTful APIs and MongoDB schemas for course management and purchases.'],
+  st:['Node.js','Express.js','MongoDB','JWT','bcrypt','Postman']}
+];
+const S=[
+ ['Languages','Java, Python, SQL, JavaScript, TypeScript, C (basics)'],
+ ['Backend','Spring Boot 3, Spring Cloud (Eureka, Gateway, OpenFeign, Config Server), Spring Security, JWT, RBAC, Resilience4j, REST APIs, FastAPI, Node.js, Express.js'],
+ ['Cloud & DevOps','Kubernetes, Docker, Docker Compose, GCP, AWS (basics), Linux, Git, Maven, Zipkin, Prometheus, Postman'],
+ ['Databases','MySQL, PostgreSQL, MongoDB, Redis'],
+ ['AI / ML','PyTorch, Transformers, LLMs, NLP, Hugging Face, Prompt engineering, Scikit-Learn, ONNX, OpenCV, Pandas, NumPy'],
+ ['Core CS','Data structures & algorithms, OOP, DBMS, Operating systems, Computer networks, Domain-Driven Design, Agile']
+];
+const A=[
+ ['Selected for Amazon SDE Internship, 2024','Picked in my second year for a paid SDE internship; could not attend because of college norms.'],
+ ['447 problems on LeetCode','Daily practice across data structures and algorithms.'],
+ ['Amazon Future Engineer Scholar','National scholarship for academic excellence and technical potential.'],
+ ['Reliance Foundation Scholar','National scholarship for academic excellence.'],
+ ['Google Gemini Student Ambassador, 2025','Selected to represent Google Gemini on campus.'],
+ ['Google Cloud Arcade Facilitator, 2024','Facilitated the Google Cloud Arcade program and earned 49 Google Cloud skill badges.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('plist').innerHTML=P.map(p=>`<article class="card${p.lead?' lead':''}" id="p-${p.id}">
+ <header><h3>${esc(p.name)}</h3><span class="tag">${esc(p.tag)}</span></header>
+ <div class="body"><p style="margin:0">${esc(p.sum)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="chips">${p.st.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ ${p.url?`<a class="gh" href="${esc(p.url)}">View on GitHub →</a>`:''}
+</article>`).join('');
+document.getElementById('slist').innerHTML=S.map(([h,t])=>`<div class="sk"><h3>${esc(h)}</h3><p style="margin:0">${esc(t)}</p></div>`).join('');
+document.getElementById('alist').innerHTML=A.map(([h,t])=>`<div><strong>${esc(h)}</strong><p>${esc(t)}</p></div>`).join('');
+
+const s=document.getElementById('archsvg');
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<560,n=P.length;
+ let o='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+ const box=(x,y,w,h,fill,stroke)=>`<rect x="${x+4}" y="${y+5}" width="${w}" height="${h}" rx="12" fill="var(--line)" opacity=".5"/><rect class="face" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+ let gw,gx,gy,gh,sx,sw,sh,cx;
+ if(!narrow){
+  const m=24,cw=Math.min(130,W*.13);sw=Math.min(240,W*.26);sh=Math.min(52,(H-2*m-(n-1)*12)/n);
+  cx=m;gw=Math.min(220,W*.22);gh=120;gx=cx+cw+(W*.08);gy=H/2-gh/2;sx=W-m-sw;
+  const dw=Math.min(120,W*.12);
+  o+=box(cx,H/2-30,cw,60,'var(--bg)','var(--line)')+`<text class="t" x="${cx+cw/2}" y="${H/2-2}" text-anchor="middle">Recruiter</text><text x="${cx+cw/2}" y="${H/2+17}" text-anchor="middle" fill="var(--mute)">HTTP request</text>`;
+  o+=`<line x1="${cx+cw}" y1="${H/2}" x2="${gx-4}" y2="${H/2}" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ar)"/>`;
+  sx=Math.max(gx+gw+60,sx-dw*0);
+  const tot=n*sh+(n-1)*12,y0=H/2-tot/2;
+  P.forEach((p,i)=>{const y=y0+i*(sh+12),my=y+sh/2;
+   const d=`M${gx+gw} ${gy+gh/2} C${(gx+gw+sx)/2} ${gy+gh/2} ${(gx+gw+sx)/2} ${my} ${sx-4} ${my}`;
+   o+=`<path id="e${i}" d="${d}" fill="none" stroke="var(--mute)" stroke-width="1.3" marker-end="url(#ar)"/>`;
+   o+=`<g class="node" tabindex="0" data-id="${p.id}">${box(sx,y,sw,sh,'var(--bg)','var(--line)')}<text class="t" x="${sx+14}" y="${my-3}">${esc(p.short)}</text><text x="${sx+14}" y="${my+15}" fill="var(--mute)">:${esc(p.port)}</text></g>`;
+  });
+ } else {
+  const m=16,tx=m+14;gw=W-2*m;gh=86;gx=m;gy=m;sw=W-2*m-34;sh=Math.min(54,(H-gy-gh-28-(n-1)*10)/n);
+  const y0=gy+gh+28,sx=m+34;
+  P.forEach((p,i)=>{const y=y0+i*(sh+10),my=y+sh/2;
+   const d=`M${tx} ${gy+gh} L${tx} ${my} L${sx-4} ${my}`;
+   o+=`<path id="e${i}" d="${d}" fill="none" stroke="var(--mute)" stroke-width="1.2" marker-end="url(#ar)"/>`;
+   o+=`<g class="node" tabindex="0" data-id="${p.id}">${box(sx,y,sw,sh,'var(--bg)','var(--line)')}<text class="t" x="${sx+14}" y="${my+5}">${esc(p.short)}</text><text x="${sx+sw-14}" y="${my+5}" text-anchor="end" fill="var(--mute)">:${esc(p.port)}</text></g>`;
+  });
+ }
+ o+=`<g class="gw" id="gw"><rect x="${gx+5}" y="${gy+6}" width="${gw}" height="${gh}" rx="14" fill="#111" opacity=".25"/><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="14" fill="#ffe600"/>`;
+ o+=`<text class="t" x="${gx+18}" y="${gy+34}" style="fill:#111;font-size:20px">khushi-gateway</text><text x="${gx+18}" y="${gy+58}" style="fill:#333">:8080 · routes, auth,</text><text x="${gx+18}" y="${gy+76}" style="fill:#333">${narrow?'curiosity':'and lots of curiosity'}</text></g><g id="tok"></g>`;
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+// name letters
+const nm=document.getElementById('nm');
+if(motion){nm.innerHTML=[...nm.textContent].map((c,i)=>c===' '?' ':`<span class="ch" aria-hidden="true" style="animation-delay:${i*55}ms">${c}</span>`).join('');}
+// rotating role
+const roles=['Spring Boot microservices','Kubernetes deployments','secure REST APIs','fault-tolerant systems','AI-powered pipelines'];
+const rl=document.getElementById('role');let ri=0;
+const typeRole=()=>{const t=roles[ri=(ri+1)%roles.length];let k=rl.textContent.length;
+ const del=setInterval(()=>{rl.textContent=rl.textContent.slice(0,--k);if(k<=0){clearInterval(del);let j=0;const add=setInterval(()=>{rl.textContent=t.slice(0,++j);if(j>=t.length)clearInterval(add)},45)}},25)};
+if(motion)setInterval(typeRole,3200);
+// marquee
+const tech=['Java 17','Spring Boot 3','Spring Cloud','Kubernetes','Docker','Resilience4j','OpenFeign','Zipkin','MySQL','PostgreSQL','Redis','FastAPI','PyTorch','Transformers','GCP','AWS'];
+document.getElementById('mq').innerHTML=[...tech,...tech].map(t=>`<span>${esc(t)}</span>`).join('');
+// count-up
+const cu=[...document.querySelectorAll('.stat strong[data-n]')];
+const runCount=()=>{const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1400),e=1-(1-k)**3;
+ cu.forEach(el=>{el.textContent=(+el.dataset.n*e).toFixed(+el.dataset.d)+(el.dataset.s||'')});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(motion){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){runCount();io.disconnect()}});io.observe(document.querySelector('.stats'));}
+// live request routing
+const logEl=document.getElementById('log');
+const routes={kubepay:['POST /wallet/transfer','POST /wallet/topup','GET /users/42/balance'],policy:['GET /policies/7/user','POST /auth/login','GET /users'],jagruk:['POST /alerts/classify','GET /incidents/live'],ecg:['POST /ecg/analyze','GET /reports/ecg-118'],course:['GET /courses','POST /courses/purchase']};
+const addLog=(html)=>{const d=document.createElement('div');d.innerHTML=html;logEl.appendChild(d);while(logEl.children.length>4)logEl.firstChild.remove()};
+const fire=()=>{const i=Math.floor(Math.random()*P.length),p=P[i],path=document.getElementById('e'+i),tok=document.getElementById('tok');
+ if(!path||!tok)return;const L=path.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ c.setAttribute('r','5.5');c.setAttribute('fill','var(--ink)');tok.appendChild(c);
+ const gw=document.getElementById('gw');if(gw){gw.classList.remove('beat');void gw.getBBox();gw.classList.add('beat')}
+ const t0=performance.now(),dur=700;const r=routes[p.id];const route=r[Math.floor(Math.random()*r.length)];
+ const mv=now=>{const k=Math.min(1,(now-t0)/dur),pt=path.getPointAtLength(L*k*k*(3-2*k));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);
+  if(k<1)requestAnimationFrame(mv);else{c.remove();const g=s.querySelector(`.node[data-id="${p.id}"]`);if(g){g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),600)}
+   addLog(`<span class="y">gateway</span> → ${esc(p.short)} &nbsp;${esc(route)} <span class="ok">200 OK</span> ${12+Math.floor(Math.random()*60)}ms`)}};
+ requestAnimationFrame(mv)};
+if(motion){fire();setInterval(fire,1100)}else{P.slice(0,4).forEach(p=>addLog(`<span class="y">gateway</span> → ${esc(p.short)} &nbsp;${esc(routes[p.id][0])} <span class="ok">200 OK</span>`))}
+const go=id=>{const el=document.getElementById('p-'+id);if(el)el.scrollIntoView({behavior:motion?'smooth':'auto'})};
+s.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)go(g.dataset.id)});
+s.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.id)}});
+}
+</script>
+</body>
+</html>
